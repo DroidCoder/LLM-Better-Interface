@@ -1597,6 +1597,9 @@ class ConversationViewModel(val app: Application) : AndroidViewModel(app) {
                 // decoding when this particular GGUF has none.
                 speculativeEnabled = speculative,
                 specNDraft = if (speculative) GenerationParams.SPEC_N_DRAFT else 0
+                penaltyLastN = params.penaltyLastN,
+frequencyPenalty = params.frequencyPenalty,
+presencePenalty = params.presencePenalty
             )
         } catch (e: InferenceUnavailableException) {
             // The :llama service died (or hasn't bound yet). Surface a
