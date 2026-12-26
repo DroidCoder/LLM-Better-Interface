@@ -74,6 +74,9 @@ class LlamaModel internal constructor(
             kvCacheType = kvCacheType,
             speculativeEnabled = speculativeEnabled,
             specNDraft = specNDraft,
+penaltyLastN = penaltyLastN,
+frequencyPenalty = frequencyPenalty,
+presencePenalty = presencePenalty,
         )
         val sessionId = client.withService { it.createSession(modelId, params) }
         if (sessionId == 0) return null
