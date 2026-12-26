@@ -38,15 +38,20 @@ interface ChatDao {
     @Query("UPDATE chat_sessions SET pinned = :pinned WHERE id = :sessionId")
     suspend fun updateSessionPinned(sessionId: String, pinned: Boolean)
 
-    @Query("""UPDATE chat_sessions SET
+        @Query("""UPDATE chat_sessions SET
         contextSize = :contextSize, temperature = :temperature, topP = :topP,
-        repetitionPenalty = :repetitionPenalty, topK = :topK, minP = :minP, seed = :seed,
+        repetitionPenalty = :repetitionPenalty,
+        penaltyLastN = :penaltyLastN, frequencyPenalty = :frequencyPenalty,
+        presencePenalty = :presencePenalty,
+        topK = :topK, minP = :minP, seed = :seed,
         thinkingBudget = :thinkingBudget
         WHERE id = :sessionId""")
     suspend fun updateSessionParams(
         sessionId: String,
         contextSize: Int, temperature: Float, topP: Float,
-        repetitionPenalty: Float, topK: Int, minP: Float, seed: Int,
+        repetitionPenalty: Float,
+        penaltyLastN: Int, frequencyPenalty: Float, presencePenalty: Float,
+        topK: Int, minP: Float, seed: Int,
         thinkingBudget: Int
     )
 
