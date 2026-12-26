@@ -411,6 +411,9 @@ class LlamaService : Service() {
                     params.kvCacheType,
                     params.speculativeEnabled,
                     params.specNDraft,
+					params.penaltyLastN,
+params.frequencyPenalty,
+params.presencePenalty,
                 ) ?: return 0
                 val id = nextSessionId.getAndIncrement()
                 sessions[id] = SessionEntry(id, modelId, nativeSession)
