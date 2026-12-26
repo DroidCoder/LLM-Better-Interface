@@ -16,7 +16,10 @@ class NativeLlamaModel {
         systemPrompt: String,
         kvCacheType: Int = 0,
         speculativeEnabled: Boolean = false,
-        specNDraft: Int = 0
+        specNDraft: Int = 0,
+        penaltyLastN: Int = 256,
+        frequencyPenalty: Float = 0f,
+        presencePenalty: Float = 0f
     ): NativeLlamaSession?
 
     external fun getContextTrainSize(): Int
