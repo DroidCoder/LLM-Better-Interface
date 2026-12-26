@@ -49,7 +49,7 @@ class RemoteOpenAiModel(
         specNDraft: Int,
         penaltyLastN: Int,             // ignored: remote server owns its sampler
         frequencyPenalty: Float,       // ignored
-        presencePenalty: Float,        // ignored               // ignored
+        presencePenalty: Float,        // ignored             
     ): GenerationBackend {
         return RemoteOpenAiBackend(
             client = client,
