@@ -1596,7 +1596,7 @@ class ConversationViewModel(val app: Application) : AndroidViewModel(app) {
                 // Self-MTP only for models that can have a head; native falls back to normal
                 // decoding when this particular GGUF has none.
                 speculativeEnabled = speculative,
-                specNDraft = if (speculative) GenerationParams.SPEC_N_DRAFT else 0
+                specNDraft = if (speculative) GenerationParams.SPEC_N_DRAFT else 0,
                 penaltyLastN = params.penaltyLastN,
 frequencyPenalty = params.frequencyPenalty,
 presencePenalty = params.presencePenalty
