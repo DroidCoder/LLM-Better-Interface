@@ -547,6 +547,9 @@ jfloat presencePenalty) {
     params.kv_cache_type = kvCacheType;
     params.speculative_enabled = (speculativeEnabled == JNI_TRUE);
     params.spec_n_draft = specNDraft;
+    params.penalty_last_n = penaltyLastN;
+params.frequency_penalty = frequencyPenalty;
+params.presence_penalty = presencePenalty;
     if (systemPrompt != nullptr) {
         const char* utfSystemPrompt = env->GetStringUTFChars(systemPrompt, nullptr);
         if (utfSystemPrompt != nullptr) {
