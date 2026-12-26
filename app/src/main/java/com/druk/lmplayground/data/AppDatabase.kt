@@ -17,7 +17,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         MemoryNoteEntity::class,
         BenchmarkResultEntity::class
     ],
-    version = 16,
+    version = 17,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -278,7 +278,13 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE chat_messages ADD COLUMN variantsJson TEXT")
             }
         }
-
+        private val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE chat_sessions ADD COLUMN penaltyLastN INTEGER NOT NULL DEFAULT 256")
+                db.execSQL("ALTER TABLE chat_sessions ADD COLUMN frequencyPenalty REAL NOT NULL DEFAULT 0.0")
+                db.execSQL("ALTER TABLE chat_sessions ADD COLUMN presencePenalty REAL NOT NULL DEFAULT 0.0")
+            }
+        }
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
