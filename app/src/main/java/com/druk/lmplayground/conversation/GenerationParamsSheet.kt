@@ -714,6 +714,47 @@ fun GenerationParamsSheet(
                             editedParams = editedParams.copy(minP = (it * 1000).roundToInt() / 1000f)
                         }
                     )
+                    // Repetition penalty window and additional penalties.
+                    if (!isRemote && !isLiteRt) {
+                        ParamSlider(
+                            label = "Penalty last N",
+                            value = editedParams.penaltyLastN.toFloat(),
+                            valueRange = 1f..2048f,
+                            steps = 0,
+                            valueDisplay = "${editedParams.penaltyLastN}",
+                            onValueChange = {
+                                editedParams = editedParams.copy(
+                                    penaltyLastN = it.roundToInt().coerceIn(1, 2048)
+                                )
+                            }
+                        )
+
+                        ParamSlider(
+                            label = "Frequency penalty",
+                            value = editedParams.frequencyPenalty,
+                            valueRange = -2f..2f,
+                            steps = 0,
+                            valueDisplay = "%.2f".format(editedParams.frequencyPenalty),
+                            onValueChange = {
+                                editedParams = editedParams.copy(
+                                    frequencyPenalty = (it * 100).roundToInt() / 100f
+                                )
+                            }
+                        )
+
+                        ParamSlider(
+                            label = "Presence penalty",
+                            value = editedParams.presencePenalty,
+                            valueRange = -2f..2f,
+                            steps = 0,
+                            valueDisplay = "%.2f".format(editedParams.presencePenalty),
+                            onValueChange = {
+                                editedParams = editedParams.copy(
+                                    presencePenalty = (it * 100).roundToInt() / 100f
+                                )
+                            }
+                        )
+                    }
 
                     // Seed — local only (the remote OpenAI backend doesn't
                     // forward a seed).
