@@ -59,6 +59,9 @@ class LlamaModel internal constructor(
         kvCacheType: Int,
         speculativeEnabled: Boolean,
         specNDraft: Int,
+        penaltyLastN: Int,
+        frequencyPenalty: Float,
+        presencePenalty: Float,
     ): LlamaGenerationSession? {
         InferenceLimits.requireWithinBudget(systemPrompt, "system prompt")
         val params = SamplerParams(
@@ -74,9 +77,6 @@ class LlamaModel internal constructor(
             kvCacheType = kvCacheType,
             speculativeEnabled = speculativeEnabled,
             specNDraft = specNDraft,
-penaltyLastN = penaltyLastN,
-frequencyPenalty = frequencyPenalty,
-presencePenalty = presencePenalty,
         )
         val sessionId = client.withService { it.createSession(modelId, params) }
         if (sessionId == 0) return null
