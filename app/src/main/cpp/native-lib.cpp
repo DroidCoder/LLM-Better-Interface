@@ -523,7 +523,10 @@ Java_com_druk_llamacpp_jni_NativeLlamaModel_createSession(JNIEnv *env, jobject t
                                                   jstring systemPrompt,
                                                   jint kvCacheType,
                                                   jboolean speculativeEnabled,
-                                                  jint specNDraft) {
+                                                  jint specNDraft,
+jint penaltyLastN,
+jfloat frequencyPenalty,
+jfloat presencePenalty) {
 
     jclass clazz1 = env->GetObjectClass(thiz);
     jfieldID fid1 = env->GetFieldID(clazz1, "nativeHandle", "J");
