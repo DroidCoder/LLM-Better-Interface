@@ -46,7 +46,10 @@ class RemoteOpenAiModel(
         systemPrompt: String,
         kvCacheType: Int,   // ignored: a remote server owns its own KV cache
         speculativeEnabled: Boolean,   // ignored: remote server, no local MTP
-        specNDraft: Int,               // ignored
+        specNDraft: Int,
+        penaltyLastN: Int,             // ignored: remote server owns its sampler
+        frequencyPenalty: Float,       // ignored
+        presencePenalty: Float,        // ignored               // ignored
     ): GenerationBackend {
         return RemoteOpenAiBackend(
             client = client,
