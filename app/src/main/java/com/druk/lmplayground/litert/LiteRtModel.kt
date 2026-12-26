@@ -46,6 +46,9 @@ class LiteRtModel(
         kvCacheType: Int,
         speculativeEnabled: Boolean,
         specNDraft: Int,
+penaltyLastN: Int,
+frequencyPenalty: Float,
+presencePenalty: Float,
     ): GenerationBackend? {
         engine.startConversation(topK, topP.toDouble(), temperature.toDouble(), systemPrompt)
         return LiteRtBackend(engine)
