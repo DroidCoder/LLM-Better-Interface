@@ -62,5 +62,11 @@ interface GenerationModel {
         speculativeEnabled: Boolean = false,
         /** Max draft tokens per MTP verify step. */
         specNDraft: Int = 0,
+/** Number of previous tokens considered by penalty samplers. */
+penaltyLastN: Int = 256,
+/** Frequency-based token penalty. */
+frequencyPenalty: Float = 0f,
+/** Presence-based token penalty. */
+presencePenalty: Float = 0f,
     ): GenerationBackend?
 }
