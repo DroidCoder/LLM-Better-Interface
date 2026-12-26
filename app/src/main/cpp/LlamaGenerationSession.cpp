@@ -236,7 +236,9 @@ void LlamaGenerationSession::recreateToolSampler(const common_chat_params &rende
     sp.min_p             = sampler_params.min_p;
     sp.temp              = sampler_params.temperature;
     sp.penalty_repeat    = sampler_params.repetition_penalty;
-    sp.penalty_last_n    = 256;
+    sp.penalty_last_n    = sampler_params.penalty_last_n;
+sp.penalty_freq      = sampler_params.frequency_penalty;
+sp.penalty_present   = sampler_params.presence_penalty;
     sp.seed              = sampler_params.seed;
     sp.min_keep          = 1;
 
