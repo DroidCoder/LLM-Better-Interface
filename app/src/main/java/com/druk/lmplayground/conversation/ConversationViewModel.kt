@@ -1650,10 +1650,12 @@ presencePenalty = params.presencePenalty
         val sessionId = _currentSessionId.value
         if (sessionId != null) {
             viewModelScope.launch {
-                chatRepository?.updateSessionParams(
+                                chatRepository?.updateSessionParams(
                     sessionId,
                     params.contextSize, params.temperature, params.topP,
-                    params.repetitionPenalty, params.topK, params.minP, params.seed,
+                    params.repetitionPenalty,
+                    params.penaltyLastN, params.frequencyPenalty, params.presencePenalty,
+                    params.topK, params.minP, params.seed,
                     params.thinkingBudget
                 )
             }
