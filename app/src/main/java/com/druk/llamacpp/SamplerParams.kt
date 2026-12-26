@@ -1,3 +1,4 @@
+
 package com.druk.llamacpp
 
 import android.os.Parcelable
@@ -23,8 +24,14 @@ data class SamplerParams(
     val systemPrompt: String,
     /** KV-cache quantization: 0 = F16, 1 = Q8_0, 2 = Q4_0. */
     val kvCacheType: Int = 0,
-    /** Experimental self-MTP speculative decoding (Qwen3.5-class models only). */
+    /** Experimental self-MTP speculative decoding. */
     val speculativeEnabled: Boolean = false,
     /** Max draft tokens per MTP verify step. */
     val specNDraft: Int = 0,
+    /** Number of previous tokens considered by penalty samplers. */
+    val penaltyLastN: Int = 256,
+    /** Penalty proportional to how often a token appeared. */
+    val frequencyPenalty: Float = 0f,
+    /** Penalty applied once a token has appeared at least once. */
+    val presencePenalty: Float = 0f
 ) : Parcelable
