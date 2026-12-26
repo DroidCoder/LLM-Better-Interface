@@ -70,7 +70,13 @@ class GenerationParamsTest {
         val restored = GenerationParams.fromMap(original.toMap())
         assertEquals(-1, restored.seed)
     }
-
+    @Test
+    fun `new penalty settings have correct defaults`() {
+        val params = GenerationParams()
+        assertEquals(256, params.penaltyLastN)
+        assertEquals(0f, params.frequencyPenalty)
+        assertEquals(0f, params.presencePenalty)
+    }
     @Test
     fun `fromMap with empty map returns defaults`() {
         val params = GenerationParams.fromMap(emptyMap())
