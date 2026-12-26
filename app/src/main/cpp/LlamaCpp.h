@@ -60,6 +60,9 @@ struct SamplerParams {
     // on the SAME model. spec_n_draft = max draft tokens per verify step.
     bool speculative_enabled = false;
     int spec_n_draft = 0;
+int penalty_last_n = 256;
+float frequency_penalty = 0.0f;
+float presence_penalty = 0.0f;
 };
 
 class LlamaGenerationSession {
