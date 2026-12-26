@@ -1203,8 +1203,16 @@ int LlamaGenerationSession::addMessage(const char *string, bool enableThinking) 
                     vocab, {start_tokens}, end_seqs, forced_tokens, sampler_params.thinking_budget));
 
             // Re-add other samplers in original order
-            if (sampler_params.repetition_penalty > 1.0f)
-                llama_sampler_chain_add(smpl, llama_sampler_init_penalties(llama_vocab_n_tokens(vocab), 256, sampler_params.repetition_penalty, 0.0f, 0.0f));
+            if (sampler_params.repetition_penalty > 1.0f ||
+    sampler_params.frequency_penalty != 0.0f ||
+    sampler_params.presence_penalty != 0.0f) {
+    llama_sampler_chain_add(smpl, llama_sampler_init_penalties(
+        llama_vocab_n_tokens(vocab),
+        sampler_params.penalty_last_n,
+        sampler_params.repetition_penalty,
+        sampler_params.frequency_penalty,
+        sampler_params.presence_penalty));
+            }
             if (sampler_params.top_k > 0)
                 llama_sampler_chain_add(smpl, llama_sampler_init_top_k(sampler_params.top_k));
             if (sampler_params.top_p < 1.0f)
