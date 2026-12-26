@@ -30,13 +30,18 @@ class ChatRepository(private val dao: ChatDao) {
     suspend fun updateSessionPinned(sessionId: String, pinned: Boolean) =
         dao.updateSessionPinned(sessionId, pinned)
 
-    suspend fun updateSessionParams(
+        suspend fun updateSessionParams(
         sessionId: String,
         contextSize: Int, temperature: Float, topP: Float,
-        repetitionPenalty: Float, topK: Int, minP: Float, seed: Int,
+        repetitionPenalty: Float,
+        penaltyLastN: Int, frequencyPenalty: Float, presencePenalty: Float,
+        topK: Int, minP: Float, seed: Int,
         thinkingBudget: Int
-    ) = dao.updateSessionParams(sessionId, contextSize, temperature, topP, repetitionPenalty, topK, minP, seed, thinkingBudget)
-
+    ) = dao.updateSessionParams(
+        sessionId, contextSize, temperature, topP, repetitionPenalty,
+        penaltyLastN, frequencyPenalty, presencePenalty, topK, minP, seed, thinkingBudget
+    )
+        
     suspend fun updateSessionSystemPrompt(sessionId: String, systemPrompt: String) =
         dao.updateSessionSystemPrompt(sessionId, systemPrompt)
 
