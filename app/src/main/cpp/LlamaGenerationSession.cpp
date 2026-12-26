@@ -439,10 +439,17 @@ void LlamaGenerationSession::init(llama_model *model, llama_model *drafter, cons
         messages.push_back(system_msg);
     }
 
-    // Repetition penalty (only if > 1.0)
-    if (params.repetition_penalty > 1.0f) {
-        llama_sampler_chain_add(smpl, llama_sampler_init_penalties(llama_vocab_n_tokens(vocab), 256, params.repetition_penalty, 0.0f, 0.0f));
-    }
+    // Repetition, frequency and presence penalties
+if (params.repetition_penalty > 1.0f ||
+    params.frequency_penalty != 0.0f ||
+    params.presence_penalty != 0.0f) {
+    llama_sampler_chain_add(smpl, llama_sampler_init_penalties(
+        llama_vocab_n_tokens(vocab),
+        params.penalty_last_n,
+        params.repetition_penalty,
+        params.frequency_penalty,
+        params.presence_penalty));
+}
 
     // Top-K (only if > 0)
     if (params.top_k > 0) {
