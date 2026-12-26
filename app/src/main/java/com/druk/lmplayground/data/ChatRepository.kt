@@ -30,7 +30,7 @@ class ChatRepository(private val dao: ChatDao) {
     suspend fun updateSessionPinned(sessionId: String, pinned: Boolean) =
         dao.updateSessionPinned(sessionId, pinned)
 
-        suspend fun updateSessionParams(
+    suspend fun updateSessionParams(
         sessionId: String,
         contextSize: Int, temperature: Float, topP: Float,
         repetitionPenalty: Float,
